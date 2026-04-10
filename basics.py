@@ -27,17 +27,34 @@ def create_section(parent, text, options, variable, is_radio=True):
     
     frame = Frame(parent, bg="orange2")
     frame.pack(anchor="w", padx=40)
-    
+
     if is_radio:
-        for name, price in options:
-            rb = Radiobutton(frame, text=f"{name} (+${price})" if price > 0 else name, 
-                             variable=variable, value=name, bg="orange2", activebackground="orange2")
-            rb.pack(anchor="w")
+        for i, (name, price) in enumerate(options):
+            rb = Radiobutton(
+                frame,
+                text=f"{name} (+${price})" if price > 0 else name,
+                variable=variable,
+                value=name,
+                bg="orange2",
+                activebackground="orange2"
+            )
+            # Arrange in 2 columns
+            row = i // 2
+            col = i % 2
+            rb.grid(row=row, column=col, sticky="w", padx=10, pady=2)
     else:
-        for topping in extra_toppings:
-            cb = Checkbutton(frame, text=topping, variable=topping_vars[topping], 
-                             bg="orange2", activebackground="orange2")
-            cb.pack(anchor="w")
+        for i, topping in enumerate(extra_toppings):
+            cb = Checkbutton(
+                frame,
+                text=topping,
+                variable=topping_vars[topping],
+                bg="orange2",
+                activebackground="orange2"
+            )
+            # Arrange in 2 columns
+            row = i // 2
+            col = i % 2
+            cb.grid(row=row, column=col, sticky="w", padx=10, pady=2)
 
 create_section(screen_1, "1. Choose Your Pizza:", pizza_options, selected_pizza)
 create_section(screen_1, "2. Select Size:", size_options, selected_size)
